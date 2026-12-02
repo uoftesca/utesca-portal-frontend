@@ -53,14 +53,12 @@ interface FormEditorProps {
 }
 
 export function FormEditor({
-  fields: initialFields,
+  fields,
   onFieldsChange,
 }: Readonly<FormEditorProps>) {
-  const [fields, setFields] = useState<FormFieldSchema[]>(initialFields);
   const [newField, setNewField] = useState<FormFieldSchema>(DEFAULT_NEW_FIELD);
 
   const updateFields = (newFields: FormFieldSchema[]) => {
-    setFields(newFields);
     onFieldsChange(newFields);
   };
 
