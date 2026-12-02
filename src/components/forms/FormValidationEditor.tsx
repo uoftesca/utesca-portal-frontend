@@ -21,15 +21,15 @@ interface FormValidationEditorProps {
   onValidationChange: (newValidation: FieldValidationSchema) => void;
 }
 
-const COMMON_PATTERNS: { label: string, value: string }[] = [
+export const COMMON_PATTERNS: { label: string, value: string }[] = [
   { label: 'None', value: 'none' },
-  { label: 'Name', value: "^[p{L}p{M}]+(?:[' -][p{L}p{M}]+)*$" },
-  { label: 'Full Name', value: "^[p{L}p{M}]+(?:[' -][p{L}p{M}]+)*(?:s+[p{L}p{M}]+(?:[' -][p{L}p{M}]+)*)+$" },
-  { label: 'UTORid', value: '^[a-z0-9]{7,8}$' },
-  { label: 'Email Address', value: '^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$' },
-  { label: 'U of T Email Address', value: '^[\\w-\\.]+@mail\.utoronto\.ca$/' },
-  { label: 'Phone Number', value: '^\\+?[1-9][0-9\\s.-]{1,18}$' },
-  { label: 'URL / Website', value: '^(https?:\\/\\/)?([\\da-z\\.-]+)\\.([a-z\\.]{2,6})([\\/\\w \\.-]*)*\\/?$' },
+  { label: 'Name', value: "^[A-Za-z]+(?:[' -][A-Za-z]+)*$" },
+  { label: 'Full Name', value: "^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:\\s+[A-Za-z]+(?:[' -][A-Za-z]+)*)+$" },
+  { label: 'Email Address', value: '^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$' },
+  { label: 'U of T Email Address', value: '^[A-Za-z0-9._%+-]+@mail\\.utoronto\\.ca$' },
+  { label: 'UTORid', value: '^[a-z0-9]{3,8}$' },
+  { label: 'Phone Number', value: '^(\\+[1-9]\\d{0,2}[\\s.-]?)?\\d+([\\s.-]?\\d+)*$' },
+  { label: 'URL / Website', value: '^(https?:\\/\\/)?[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+(\\/[^\\s]*)?$' },
   { label: 'Alphanumeric Only', value: '^[a-zA-Z0-9]+$' },
   { label: 'Custom Regex', value: 'custom' },
 ];

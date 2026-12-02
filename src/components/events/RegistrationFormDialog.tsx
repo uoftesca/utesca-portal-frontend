@@ -6,7 +6,7 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -19,17 +19,75 @@ import {
 import { Button } from '@/components/ui/button';
 import { FormEditor } from '@/components/forms/FormEditor';
 import type { RegistrationFormSchema } from '@/types/registration';
+import { COMMON_PATTERNS } from '@/components/forms/FormValidationEditor';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
-import { Trash2 } from 'lucide-react';
-import { useDefaultRegistrationForm } from '@/hooks/use-events';
+import { Eraser, RotateCcw, Trash2 } from 'lucide-react';
 
 interface CreateFormDialog {
   form?: RegistrationFormSchema;
   onFormSave: (form?: RegistrationFormSchema) => void;
 }
 
-const DEFAULT_FORM: RegistrationFormSchema = { autoAccept: false, fields: [] };
+const BLANK_FORM: RegistrationFormSchema = { autoAccept: false, fields: [] };
+
+const DEFAULT_FORM: RegistrationFormSchema = {
+  autoAccept: true,
+  fields: [
+    {
+      id: "first_name",
+      type: "text",
+      label: "First Name",
+      placeholder: "e.g. John",
+      validation: {
+        pattern: COMMON_PATTERNS[0].value
+      },
+      required: true,
+      editable: false,
+    },
+    {
+      id: "last_name",
+      type: "text",
+      label: "Last Name",
+      placeholder: "e.g. Doe",
+      validation: {
+        pattern: COMMON_PATTERNS[0].value
+      },
+      required: true,
+      editable: false,
+    },
+    {
+      id: "email",
+      type: "text",
+      label: "U of T Email",
+      placeholder: "e.g. johndoe@mail.utoronto.ca",
+      validation: {
+        pattern: COMMON_PATTERNS[4].value
+      },
+      required: true,
+      editable: false,
+    },
+    {
+      id: "utorid",
+      type: "text",
+      label: "UTORid",
+      placeholder: "e.g. johndo47",
+      validation: {
+        pattern: COMMON_PATTERNS[5].value
+      },
+      required: true,
+      editable: false,
+    },
+    {
+      id: "discipline_year",
+      type: "text",
+      label: "Discipline & Year",
+      placeholder: "e.g. ECE 2T7",
+      required: true,
+      editable: false,
+    }
+  ]
+}
 
 export function RegistrationFormDialog({
   form: initialForm,
@@ -39,33 +97,23 @@ export function RegistrationFormDialog({
   const [form, setForm] = useState<RegistrationFormSchema>(initialForm ?? DEFAULT_FORM);
   const [lastForm, setLastForm] = useState<RegistrationFormSchema | undefined>(initialForm);
 
-  const {
-    data: defaultRegistrationForm,
-  } = useDefaultRegistrationForm();
+  const handleClear = () => {
+    setForm(BLANK_FORM);
+  }
 
-  useEffect(() => {
-    if (!open && !lastForm && defaultRegistrationForm) {
-      setForm(defaultRegistrationForm);
-    }
-  }, [open, lastForm, defaultRegistrationForm])
-
-  const handleOpenChange = (nextOpen: boolean) => {
-    if (!nextOpen) {
-      setForm(lastForm ?? defaultRegistrationForm ?? DEFAULT_FORM);
-    }
-
-    setOpen(nextOpen);
+  const handleLoadDefault = () => {
+    setForm(DEFAULT_FORM);
   }
 
   const handleDelete = () => {
-    setForm(defaultRegistrationForm ?? DEFAULT_FORM);
+    setForm(BLANK_FORM);
     setLastForm(undefined);
     onFormSave(undefined);
     setOpen(false);
   }
 
   const handleCancel = () => {
-    setForm(lastForm ?? defaultRegistrationForm ?? DEFAULT_FORM);
+    setForm(lastForm ?? DEFAULT_FORM);
     setOpen(false);
   }
 
@@ -74,6 +122,14 @@ export function RegistrationFormDialog({
     onFormSave(form);
     setOpen(false);
   };
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (nextOpen) {
+      setOpen(true);
+    } else {
+      handleCancel();
+    }
+  }
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -91,6 +147,23 @@ export function RegistrationFormDialog({
         </DialogHeader>
 
         <div className="flex flex-col gap-6 py-2">
+          <div className="flex flex-row justify-between items-center">
+            <Button
+              variant="destructive"
+              onClick={handleClear}
+            >
+              <Eraser className="h-4 w-4" />
+              Clear Form
+            </Button>
+
+            <Button
+              onClick={handleLoadDefault}
+            >
+              <RotateCcw className="h-4 w-4" />
+              Load Default Form
+            </Button>
+          </div>
+
           <div className="grid gap-2">
             <Label htmlFor="autoAccept">Auto Accept</Label>
             <Checkbox
@@ -110,10 +183,12 @@ export function RegistrationFormDialog({
             variant="destructive"
             onClick={handleDelete}
             className="gap-2"
+            disabled={lastForm == null}
           >
             <Trash2 className="h-4 w-4" />
             Delete
           </Button>
+
           <div className="flex gap-2 ml-auto">
             <Button
               variant="outline"
@@ -121,6 +196,7 @@ export function RegistrationFormDialog({
             >
               Cancel
             </Button>
+
             <Button
               onClick={handleSave}
             >

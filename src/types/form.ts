@@ -25,7 +25,6 @@ export interface FieldValidationSchema {
   allowedTypes?: AllowedFileType[];
 }
 
-
 /**
  * Form field definition
  */
