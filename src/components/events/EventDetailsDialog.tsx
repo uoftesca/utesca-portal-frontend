@@ -71,6 +71,8 @@ const cleanFormData = (formData: UpdateEventRequest): UpdateEventRequest => {
   if (formData.category?.trim()) cleanedData.category = formData.category.trim();
   if (formData.albumLink?.trim()) cleanedData.albumLink = formData.albumLink.trim();
   if (formData.registrationLink?.trim()) cleanedData.registrationLink = formData.registrationLink.trim();
+  if (formData.meetingLink?.trim()) cleanedData.meetingLink = formData.meetingLink.trim();
+  if (formData.meetingPassword?.trim()) cleanedData.meetingPassword = formData.meetingPassword.trim();
 
   return cleanedData;
 };
@@ -119,6 +121,8 @@ export function EventDetailsDialog({
         category: event.category || '',
         albumLink: event.albumLink || '',
         registrationLink: event.registrationLink || '',
+        meetingLink: event.meetingLink || '',
+        meetingPassword: event.meetingPassword || '',
       });
     }
   }, [event, isEditMode]);
@@ -323,6 +327,30 @@ export function EventDetailsDialog({
                     value={formData.category}
                     onChange={(e) =>
                       setFormData({ ...formData, category: e.target.value })
+                    }
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="edit-meetingLink">Meeting Link</Label>
+                  <Input
+                    id="edit-meetingLink"
+                    value={formData.meetingLink}
+                    onChange={(e) =>
+                      setFormData({ ...formData, meetingLink: e.target.value })
+                    }
+                  />
+                </div>
+
+                <div className="grid gap-2">
+                  <Label htmlFor="edit-meetingPassword">Meeting Password</Label>
+                  <Input
+                    id="edit-meetingPassword"
+                    value={formData.meetingPassword}
+                    onChange={(e) =>
+                      setFormData({ ...formData, meetingPassword: e.target.value })
                     }
                   />
                 </div>
