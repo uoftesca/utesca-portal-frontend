@@ -55,6 +55,8 @@ export function CreateEventDialog() {
     category: '',
     albumLink: '',
     registrationLink: '',
+    meetingLink: '',
+    meetingPassword: '',
   });
 
   const createEventMutation = useCreateEvent();
@@ -92,6 +94,9 @@ export function CreateEventDialog() {
       cleanedData.albumLink = formData.albumLink.trim();
     if (formData.registrationLink?.trim())
       cleanedData.registrationLink = formData.registrationLink.trim();
+    if (formData.meetingLink?.trim()) cleanedData.meetingLink = formData.meetingLink.trim();
+    if (formData.meetingPassword?.trim())
+      cleanedData.meetingPassword = formData.meetingPassword.trim();
 
     try {
       await createEventMutation.mutateAsync(cleanedData);
@@ -111,6 +116,8 @@ export function CreateEventDialog() {
         category: '',
         albumLink: '',
         registrationLink: '',
+        meetingLink: '',
+        meetingPassword: '',
       });
 
       setOpen(false);
@@ -246,6 +253,30 @@ export function CreateEventDialog() {
                     setFormData({ ...formData, category: e.target.value })
                   }
                   placeholder="e.g., Networking, Workshop"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="grid gap-2">
+                <Label htmlFor="meetingLink">Meeting Link</Label>
+                <Input
+                  id="meetingLink"
+                  value={formData.meetingLink}
+                  onChange={(e) =>
+                    setFormData({ ...formData, meetingLink: e.target.value })
+                  }
+                />
+              </div>
+
+              <div className="grid gap-2">
+                <Label htmlFor="meetingPassword">Meeting Password</Label>
+                <Input
+                  id="meetingPassword"
+                  value={formData.meetingPassword}
+                  onChange={(e) =>
+                    setFormData({ ...formData, meetingPassword: e.target.value })
+                  }
                 />
               </div>
             </div>
