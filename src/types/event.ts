@@ -33,6 +33,8 @@ export interface BaseEventFields {
   registrationLink?: string;
   acceptanceEmailTemplate?: EmailTemplate;
   rejectionEmailTemplate?: EmailTemplate;
+  meetingLink?: string;
+  meetingPassword?: string;
 }
 
 /**
@@ -74,6 +76,8 @@ export interface Event {
   registrationLink: string | null;
   acceptanceEmailTemplate: EmailTemplate | null;
   rejectionEmailTemplate: EmailTemplate | null;
+  meetingLink: string | null;
+  meetingPassword: string | null;
 }
 
 /**
