@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import type { FormFieldType, FieldValidationSchema, AllowedFileType } from '@/types/form';
+import { type FormFieldType, type FieldValidationSchema, type AllowedFileType, VALIDATION_PATTERNS } from '@/types/form';
 import { SlidersHorizontal } from 'lucide-react';
 
 interface FormValidationEditorProps {
@@ -21,18 +21,22 @@ interface FormValidationEditorProps {
   onValidationChange: (newValidation: FieldValidationSchema) => void;
 }
 
-export const COMMON_PATTERNS: { label: string, value: string }[] = [
-  { label: 'None', value: 'none' },
-  { label: 'Name', value: "^[A-Za-z]+(?:[' -][A-Za-z]+)*$" },
-  { label: 'Full Name', value: "^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:\\s+[A-Za-z]+(?:[' -][A-Za-z]+)*)+$" },
-  { label: 'Email Address', value: '^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$' },
-  { label: 'U of T Email Address', value: '^[A-Za-z0-9._%+-]+@mail\\.utoronto\\.ca$' },
-  { label: 'UTORid', value: '^[a-z0-9]{3,8}$' },
-  { label: 'Phone Number', value: '^(\\+[1-9]\\d{0,2}[\\s.-]?)?\\d+([\\s.-]?\\d+)*$' },
-  { label: 'URL / Website', value: '^(https?:\\/\\/)?[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+(\\/[^\\s]*)?$' },
-  { label: 'Alphanumeric Only', value: '^[a-zA-Z0-9]+$' },
-  { label: 'Custom Regex', value: 'custom' },
+const COMMON_PATTERNS: { label: string, value: string }[] = [
+  { label: 'Name', value: VALIDATION_PATTERNS.name },
+  { label: 'Full Name', value: VALIDATION_PATTERNS.fullName },
+  { label: 'Email Address', value: VALIDATION_PATTERNS.email },
+  { label: 'U of T Email Address', value: VALIDATION_PATTERNS.uoftEmail },
+  { label: 'UTORid', value: VALIDATION_PATTERNS.phone },
+  { label: 'Phone Number', value: VALIDATION_PATTERNS.url },
+  { label: 'URL / Website', value: VALIDATION_PATTERNS.phone },
+  { label: 'Alphanumeric Only', value: VALIDATION_PATTERNS.alphanumeric },
 ];
+
+const PATTERN_OPTIONS: { label: string, value: string }[] = [
+  { label: 'None', value: 'none'},
+  ...COMMON_PATTERNS,
+  { label: 'Custom Regex', value: 'custom'},
+]
 
 const DEFAULT_CUSTOM_REGEX = '^.*$';
 
@@ -57,7 +61,7 @@ export function FormValidationEditor({
     onValidationChange({ ...validation, [key]: value });
   };
 
-  const isCommonPattern = COMMON_PATTERNS.some((p) => p.value === validation.pattern);
+  const isCommonPattern = validation.pattern && COMMON_PATTERNS.values().some((p) => p.value === validation.pattern);
   const patternSelectVal = validation.pattern == null ? 'none' : isCommonPattern ? validation.pattern : 'custom';
 
   let selectedTypes = validation.allowedTypes ?? [];
@@ -131,7 +135,7 @@ export function FormValidationEditor({
                   <SelectValue placeholder="None" />
                 </SelectTrigger>
                 <SelectContent>
-                  {COMMON_PATTERNS.map((pattern) => (
+                  {PATTERN_OPTIONS.map((pattern) => (
                     <SelectItem key={pattern.label} value={pattern.value} className="text-xs">
                       {pattern.label}
                     </SelectItem>
