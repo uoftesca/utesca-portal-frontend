@@ -39,3 +39,17 @@ export interface FormFieldSchema {
   required: boolean;
   editable: boolean;
 }
+
+/*
+ * Record of preset validation patterns
+ */
+export const VALIDATION_PATTERNS = {
+  name: "^[A-Za-z]+(?:[' -][A-Za-z]+)*$",
+  fullName: "^[A-Za-z]+(?:[' -][A-Za-z]+)*(?:\\s+[A-Za-z]+(?:[' -][A-Za-z]+)*)+$",
+  email: '^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$',
+  uoftEmail: '^[A-Za-z0-9._%+-]+@mail\\.utoronto\\.ca$',
+  utorid: '^[a-z0-9]{3,8}$',
+  phone: '^(\\+[1-9]\\d{0,2}[\\s.-]?)?\\d+([\\s.-]?\\d+)*$',
+  url: '^(https?:\\/\\/)?[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+(\\/[^\\s]*)?$',
+  alphanumeric: '^[a-zA-Z0-9]+$',
+}
