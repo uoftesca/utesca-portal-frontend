@@ -39,9 +39,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "First Name",
       placeholder: "e.g. John",
-      validation: {
-        pattern: VALIDATION_PATTERNS.name
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.name
+      // },
       required: true,
       editable: false,
     },
@@ -50,9 +50,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "Last Name",
       placeholder: "e.g. Doe",
-      validation: {
-        pattern: VALIDATION_PATTERNS.name
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.name
+      // },
       required: true,
       editable: false,
     },
@@ -61,9 +61,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "U of T Email",
       placeholder: "e.g. johndoe@mail.utoronto.ca",
-      validation: {
-        pattern: VALIDATION_PATTERNS.uoftEmail
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.uoftEmail
+      // },
       required: true,
       editable: false,
     },
@@ -72,9 +72,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "UTORid",
       placeholder: "e.g. johndo47",
-      validation: {
-        pattern: VALIDATION_PATTERNS.utorid
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.utorid
+      // },
       required: true,
       editable: false,
     },
