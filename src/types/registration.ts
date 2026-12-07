@@ -44,6 +44,8 @@ export interface Registration {
   checkedIn: boolean;
   checkedInAt: string | null;
   checkedInBy: string | null;
+  zeffyPaymentId?: string | null; // paid events: Zeffy payment verified at submission
+  paymentVerifiedAt?: string | null;
   createdAt: string;
   updatedAt: string;
   rsvpLink?: string; // Only present when status is 'accepted'
@@ -137,6 +139,15 @@ export interface AttendanceCounts {
 export interface RegistrationFormSchema {
   autoAccept?: boolean;
   fields: FormFieldSchema[];
+  payment?: PaymentConfig | null; // present only on paid events
+}
+
+/**
+ * Zeffy payment settings; zeffyCampaignId is resolved by the backend on save
+ */
+export interface PaymentConfig {
+  zeffyLink: string;
+  zeffyCampaignId?: string | null;
 }
 
 export interface RegistrationUpdateResponse {
