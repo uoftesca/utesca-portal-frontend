@@ -19,10 +19,10 @@ import {
 import { Button } from '@/components/ui/button';
 import { FormEditor } from '@/components/forms/FormEditor';
 import type { RegistrationFormSchema } from '@/types/registration';
-import { COMMON_PATTERNS } from '@/components/forms/FormValidationEditor';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Eraser, RotateCcw, Trash2 } from 'lucide-react';
+import { VALIDATION_PATTERNS } from '@/types/form';
 
 interface CreateFormDialog {
   form?: RegistrationFormSchema;
@@ -39,9 +39,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "First Name",
       placeholder: "e.g. John",
-      validation: {
-        pattern: COMMON_PATTERNS[0].value
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.name
+      // },
       required: true,
       editable: false,
     },
@@ -50,9 +50,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "Last Name",
       placeholder: "e.g. Doe",
-      validation: {
-        pattern: COMMON_PATTERNS[0].value
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.name
+      // },
       required: true,
       editable: false,
     },
@@ -61,9 +61,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "U of T Email",
       placeholder: "e.g. johndoe@mail.utoronto.ca",
-      validation: {
-        pattern: COMMON_PATTERNS[4].value
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.uoftEmail
+      // },
       required: true,
       editable: false,
     },
@@ -72,9 +72,9 @@ const DEFAULT_FORM: RegistrationFormSchema = {
       type: "text",
       label: "UTORid",
       placeholder: "e.g. johndo47",
-      validation: {
-        pattern: COMMON_PATTERNS[5].value
-      },
+      // validation: {
+      //   pattern: VALIDATION_PATTERNS.utorid
+      // },
       required: true,
       editable: false,
     },
