@@ -21,6 +21,7 @@ import { FormEditor } from '@/components/forms/FormEditor';
 import type { RegistrationFormSchema } from '@/types/registration';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
 import { Eraser, RotateCcw, Trash2 } from 'lucide-react';
 import { VALIDATION_PATTERNS } from '@/types/form';
 
@@ -171,6 +172,24 @@ export function RegistrationFormDialog({
               checked={form.autoAccept}
               onCheckedChange={(checked) => setForm({ ...form, autoAccept: !!checked })}
             />
+          </div>
+
+          <div className="grid gap-2">
+            <Label htmlFor="zeffyLink">Zeffy Payment Link (optional)</Label>
+            <Input
+              id="zeffyLink"
+              type="url"
+              placeholder="https://www.zeffy.com/en-CA/ticketing/your-event"
+              value={form.payment?.zeffyLink ?? ''}
+              onChange={(e) => {
+                const zeffyLink = e.target.value.trim();
+                setForm({ ...form, payment: zeffyLink ? { zeffyLink } : null });
+              }}
+            />
+            <p className="text-sm text-muted-foreground">
+              Adding a link makes this a paid event: registrants must pay on Zeffy, using the same
+              email as on this form, before they can submit. Leave empty for a free event.
+            </p>
           </div>
 
           <FormEditor fields={form.fields} onFieldsChange={(newFields) => {
